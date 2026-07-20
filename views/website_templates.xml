@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Affiliate buttons directly below Add to Cart, secondary/outline
+         style, each rendered ONLY when its link field is set. -->
+    <template id="product_affiliate_buttons" inherit_id="website_sale.product"
+              name="Bookshop Affiliate Buttons">
+        <xpath expr="//a[@id='add_to_cart']" position="after">
+            <div class="d-grid gap-2 mt-2">
+                <a t-if="product.x_bookshop_link"
+                   t-att-href="product.x_bookshop_link"
+                   target="_blank" rel="noopener sponsored"
+                   class="btn btn-outline-secondary">
+                    Buy Print on Bookshop.org
+                </a>
+                <a t-if="product.x_libro_link"
+                   t-att-href="product.x_libro_link"
+                   target="_blank" rel="noopener sponsored"
+                   class="btn btn-outline-secondary">
+                    Buy Audio on Libro.fm
+                </a>
+            </div>
+        </xpath>
+    </template>
+</odoo>

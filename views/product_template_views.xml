@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_isbn" model="ir.ui.view">
+        <field name="name">product.template.form.isbn.autofill</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <field name="barcode" position="after">
+                <field name="x_audiobook_isbn"/>
+                <field name="x_bookshop_link" readonly="1"/>
+                <field name="x_libro_link" readonly="1"/>
+                <field name="x_isbn_fetch_state" readonly="1"/>
+            </field>
+        </field>
+    </record>
+</odoo>
